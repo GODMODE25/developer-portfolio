@@ -172,21 +172,21 @@ def record_match():
   {
     id: "oe-chess-lab",
     title: "OE Chess Lab",
-    subtitle: "Interactive chess study and curriculum engine",
+    subtitle: "Offline-first chess study and curriculum engine",
     category: "AI",
     complexity: 9.2,
-    linesOfCode: 5200,
-    whyItExists: "Standard chess platforms focus on raw gameplay or generic puzzles, leaving structured opening and endgame study fragmented. I built OE Chess Lab to provide a dedicated tool for move-by-move practice, spaced-repetition reviews, and Stockfish analysis integrated in a premium dashboard.",
+    linesOfCode: 19500,
+    whyItExists: "Standard chess platforms focus on raw gameplay or generic puzzles, leaving structured opening and endgame study fragmented. I built OE Chess Lab to provide a dedicated tool for move-by-move practice, spaced-repetition reviews, and Stockfish analysis integrated in a premium dashboard that works fully offline.",
     architectureDetails: [
-      "Next.js 16 App Router interface styled with Tailwind CSS v4 and glassmorphism",
-      "Firebase backend integrating client-side authentication, user preferences, and real-time study stats",
-      "WASM-based Stockfish Chess Engine running asynchronously on a Web Worker off the main thread",
-      "Modular, schema-validated JSON curriculum database (openings, concepts, traps) verified by automated tests"
+      "TanStack Start (React 19, Vite) single-page PWA styled with Tailwind CSS v4 and six switchable themes",
+      "Offline-first local database (PGlite/WASM Postgres) holding repertoires, reviews, and game history, with Firebase authentication and background cloud sync",
+      "WASM-based Stockfish 19 Lite engine running asynchronously on a Web Worker off the main thread, powering play, analysis, and an evaluation bar",
+      "Custom chess logic in chess.js covering legality, premoves, composition, and spaced-repetition grading, with mobile-first fixed-board layouts and icon controls"
     ],
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase", "chess.js", "Stockfish WASM", "Vitest"],
-    githubUrl: "https://github.com/GODMODE25/lotus-chess-clone",
+    techStack: ["TanStack Start", "React 19", "TypeScript", "Tailwind CSS v4", "PGlite", "Firebase", "chess.js", "Stockfish WASM"],
+    githubUrl: "https://github.com/godmode25/oe-chess-v3",
     demoUrl: "https://oechess.vercel.app",
-    status: "completed",
+    status: "active",
     mockCodePreview: `export function OpeningTrainer({ lesson }: OpeningTrainerProps) {
   const [currentPly, setCurrentPly] = useState(0);
   const [feedback, setFeedback] = useState({ tone: "idle", detail: lesson.overview });
